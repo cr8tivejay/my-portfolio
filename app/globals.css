@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * OPTIONAL LOCAL FONT HOOK: Lufga
+ * If you have licensed Lufga .woff2 files, place them in /public/fonts/
+ * and uncomment the @font-face declarations below.
+ *
+ * @font-face {
+ *   font-family: "Lufga";
+ *   src: url("/fonts/Lufga-Regular.woff2") format("woff2");
+ *   font-weight: 400;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ * @font-face {
+ *   font-family: "Lufga";
+ *   src: url("/fonts/Lufga-Bold.woff2") format("woff2");
+ *   font-weight: 700;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ * @font-face {
+ *   font-family: "Lufga";
+ *   src: url("/fonts/Lufga-Black.woff2") format("woff2");
+ *   font-weight: 900;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ */
+
+:root {
+  --bg: #f4f3ef;
+  --surface: #ffffff;
+  --ink: #111110;
+  --muted: #5a5953;
+  --line: #dfddd4;
+  --accent: #d92b2b;
+}
+
+.dark {
+  --bg: #0c0c0b;
+  --surface: #151513;
+  --ink: #f2f1ec;
+  --muted: #9a988f;
+  --line: #282824;
+  --accent: #e53e3e;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  transition: background-color 0.28s ease, color 0.28s ease;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+/* Subtle architectural grid background reserved exclusively for the interactive desk surface */
+.desk-grid {
+  background-image:
+    linear-gradient(to right, rgba(128, 126, 118, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(128, 126, 118, 0.14) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .desk-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
